@@ -1,0 +1,32 @@
+<section class="list-box">
+  <div class="top-bar">
+    <h2>Cardápio de Lanches</h2>
+    <a routerLink="/cadastrar-lanche" class="btn">Novo Lanche</a>
+  </div>
+
+  @if (lanches.length === 0){
+  <div class="empty-state">
+    <p>Nenhum lanche cadastrado até o momento.</p>
+  </div>
+  }
+
+  <div class="lanche-grid">
+  @for (lanche of lanches; track lanche.id){
+  <div class="lanche-item">
+    <h3>{{ lanche.nome }}</h3>
+    <p><strong>Categoria: </strong>{{ lanche.categoria }}</p>
+    <p><strong>Preço: </strong>R$ {{ lanche.preco.toFixed(2) }}</p>
+    <p><strong>Ingredientes: </strong>{{ lanche.ingredientes }}</p>
+
+    <div class="actions">
+      <button type="button" class="edit-btn" (click)="edit(lanche.id)">
+        Editar
+      </button>
+      <button type="button" class="delete-btn" (click)="remove(lanche.id)">
+        Excluir
+      </button>
+    </div>
+  </div>
+  }
+  </div>
+</section>
