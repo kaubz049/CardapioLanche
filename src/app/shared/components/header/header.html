@@ -1,8 +1,12 @@
 <header class="header">
-  <div class="logo">Lanches Online</div>
-  <nav class="menu">
-    <a routerLink="/">Home</a>
-    <a routerLink="/cadastrar-lanche">Cadastrar Lanche</a>
-    <a routerLink="/lanches">Cardápio</a>
+  <div class="logo">
+    <a routerLink="/">Lanches<span>UNISEP</span></a>
+  </div>
+  <nav class="nav">
+    <ul>
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+      <li><a routerLink="/lanches" routerLinkActive="active">Cardápio</a></li>
+      <li><a routerLink="/cadastrar-lanche" routerLinkActive="active">Novo Lanche</a></li>
+    </ul>
   </nav>
 </header>

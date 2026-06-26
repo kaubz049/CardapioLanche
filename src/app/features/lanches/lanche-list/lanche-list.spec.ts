@@ -1,16 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { LancheList } from './lanche-list';
 
-describe('LancheList', () => {
-  let component: LancheList;
-  let fixture: ComponentFixture<LancheList>;
+import { VideoList } from './video-list';
+
+describe('VideoList', () => {
+  let component: VideoList;
+  let fixture: ComponentFixture<VideoList>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LancheList],
+      imports: [VideoList],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(LancheList);
+    fixture = TestBed.createComponent(VideoList);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

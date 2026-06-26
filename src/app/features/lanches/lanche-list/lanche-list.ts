@@ -1,37 +1,48 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Lanche } from '../../../core/models/lanche.model';
-import { LancheApi } from '../../../core/services/lanche-api';
 import { LancheLocal } from '../../../core/services/lanche-local';
+import { MoedaBrPipe } from '../../../shared/pipes/moeda-br.pipe';
+import { DestaqueDirective } from '../../../shared/directives/destaque.directive';
 
 @Component({
   selector: 'app-lanche-list',
   standalone: true,
-  imports: [RouterLink, CommonModule],
+  imports: [RouterLink, CommonModule, FormsModule, MoedaBrPipe, DestaqueDirective],
   templateUrl: './lanche-list.html',
   styleUrl: './lanche-list.css',
 })
 export class LancheList implements OnInit {
-  private lancheApiService = inject(LancheApi);
   private lancheLocalService = inject(LancheLocal);
   private router = inject(Router);
 
   lanches: Lanche[] = [];
+  lanchesFiltrados: Lanche[] = [];
+  
+  filtroNome: string = '';
+  filtroCategoria: string = '';
+
   ngOnInit(): void {
     this.loadLanches();
   }
 
   loadLanches(): void {
-    this.lancheApiService.getAll().subscribe({
-      next: (response) => {
-        this.lanches = response;
-      },
-      error: (error) => {
-        console.error('Erro ao buscar lanches da API, tentando local...', error);
-        this.lanches = this.lancheLocalService.getAll();
-      },
+    this.lanches = this.lancheLocalService.getAll();
+    this.aplicarFiltros();
+  }
+
+  aplicarFiltros(): void {
+    this.lanchesFiltrados = this.lanches.filter(lanche => {
+      const matchNome = lanche.nome.toLowerCase().includes(this.filtroNome.toLowerCase());
+      const matchCategoria = this.filtroCategoria === '' || lanche.categoria === this.filtroCategoria;
+      return matchNome && matchCategoria;
     });
+  }
+
+  detail(id: number): void {
+    this.router.navigate(['/lanches', id]);
   }
 
   edit(id: number): void {

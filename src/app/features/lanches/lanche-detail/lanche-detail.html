@@ -1,0 +1,24 @@
+<div class="detail-box">
+  @if (lanche) {
+  <div class="detail-card">
+    <img [src]="lanche.imagemUrl" [alt]="lanche.nome" class="detail-img" />
+    <div class="detail-info">
+      <h2>{{ lanche.nome }}</h2>
+      <p class="category"><strong>Categoria:</strong> {{ lanche.categoria }}</p>
+      <p class="price"><strong>Preço:</strong> {{ lanche.preco | moedaBr }}</p>
+      <div class="ingredients">
+        <h3>Ingredientes:</h3>
+        <p>{{ lanche.ingredientes }}</p>
+      </div>
+      <div class="actions">
+        <a routerLink="/lanches" class="btn">Voltar ao Cardápio</a>
+      </div>
+    </div>
+  </div>
+  } @else {
+  <div class="error-state">
+    <p>Lanche não encontrado.</p>
+    <a routerLink="/lanches" class="btn">Voltar</a>
+  </div>
+  }
+</div>

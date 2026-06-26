@@ -1,16 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { LancheForm } from './lanche-form';
 
-describe('LancheForm', () => {
-  let component: LancheForm;
-  let fixture: ComponentFixture<LancheForm>;
+import { VideoForm } from './video-form';
+
+describe('VideoForm', () => {
+  let component: VideoForm;
+  let fixture: ComponentFixture<VideoForm>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LancheForm],
+      imports: [VideoForm],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(LancheForm);
+    fixture = TestBed.createComponent(VideoForm);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
