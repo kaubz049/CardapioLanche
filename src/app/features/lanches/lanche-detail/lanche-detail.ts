@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Lanche } from '../../../core/models/lanche.model';
-import { LancheLocal } from '../../../core/services/lanche-local';
+import { LancheApi } from '../../../core/services/lanche-api';
 import { MoedaBrPipe } from '../../../shared/pipes/moeda-br.pipe';
 
 @Component({
@@ -14,14 +14,26 @@ import { MoedaBrPipe } from '../../../shared/pipes/moeda-br.pipe';
 })
 export class LancheDetail implements OnInit {
   private route = inject(ActivatedRoute);
-  private lancheLocalService = inject(LancheLocal);
+  private lancheApiService = inject(LancheApi);
 
   lanche?: Lanche;
+  loading = false;
+  errorMessage = '';
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
-      this.lanche = this.lancheLocalService.getById(Number(id));
+      this.loading = true;
+      this.lancheApiService.getById(Number(id)).subscribe({
+        next: (data) => {
+          this.lanche = data;
+          this.loading = false;
+        },
+        error: () => {
+          this.errorMessage = 'Lanche não encontrado no Firebase.';
+          this.loading = false;
+        }
+      });
     }
   }
 }

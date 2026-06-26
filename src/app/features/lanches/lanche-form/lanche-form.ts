@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { LancheLocal } from '../../../core/services/lanche-local';
+import { LancheApi } from '../../../core/services/lanche-api';
 
 @Component({
   selector: 'app-lanche-form',
@@ -13,11 +13,13 @@ import { LancheLocal } from '../../../core/services/lanche-local';
 })
 export class LancheForm implements OnInit {
   private fb = inject(FormBuilder);
-  private lancheLocalService = inject(LancheLocal);
+  private lancheApiService = inject(LancheApi);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
   editingId: number | null = null;
+  loading = false;
+  errorMessage = '';
 
   form = this.fb.nonNullable.group({
     nome: ['', [Validators.required, Validators.minLength(3)]],
@@ -31,16 +33,23 @@ export class LancheForm implements OnInit {
     const id = this.route.snapshot.queryParamMap.get('id');
     if (id) {
       this.editingId = Number(id);
-      const lanche = this.lancheLocalService.getById(this.editingId);
-      if (lanche) {
-        this.form.patchValue({
-          nome: lanche.nome,
-          ingredientes: lanche.ingredientes,
-          categoria: lanche.categoria,
-          preco: lanche.preco,
-          imagemUrl: lanche.imagemUrl,
-        });
-      }
+      this.loading = true;
+      this.lancheApiService.getById(this.editingId).subscribe({
+        next: (lanche) => {
+          this.form.patchValue({
+            nome: lanche.nome,
+            ingredientes: lanche.ingredientes,
+            categoria: lanche.categoria,
+            preco: lanche.preco,
+            imagemUrl: lanche.imagemUrl,
+          });
+          this.loading = false;
+        },
+        error: () => {
+          this.errorMessage = 'Erro ao carregar dados do lanche.';
+          this.loading = false;
+        }
+      });
     }
   }
 
@@ -49,27 +58,27 @@ export class LancheForm implements OnInit {
       this.form.markAllAsTouched();
       return;
     }
+    
+    this.loading = true;
     const formValue = this.form.getRawValue();
-    if (this.editingId !== null) {
-      this.lancheLocalService.update({
-        id: this.editingId,
-        nome: formValue.nome,
-        ingredientes: formValue.ingredientes,
-        categoria: formValue.categoria,
-        preco: formValue.preco,
-        imagemUrl: formValue.imagemUrl,
-      });
-    } else {
-      this.lancheLocalService.add({
-        id: Date.now(),
-        nome: formValue.nome,
-        ingredientes: formValue.ingredientes,
-        categoria: formValue.categoria,
-        preco: formValue.preco,
-        imagemUrl: formValue.imagemUrl,
-      });
-    }
+    const lancheData = {
+      id: this.editingId || Date.now(),
+      ...formValue
+    };
 
-    this.router.navigate(['/lanches']);
+    const request = this.editingId !== null 
+      ? this.lancheApiService.update(lancheData)
+      : this.lancheApiService.add(lancheData);
+
+    request.subscribe({
+      next: () => {
+        this.loading = false;
+        this.router.navigate(['/lanches']);
+      },
+      error: () => {
+        this.errorMessage = 'Erro ao salvar no Firebase.';
+        this.loading = false;
+      }
+    });
   }
 }

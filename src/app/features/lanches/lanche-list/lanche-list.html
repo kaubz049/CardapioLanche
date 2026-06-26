@@ -1,6 +1,6 @@
 <section class="list-box">
   <div class="top-bar">
-    <h2>Cardápio de Lanches</h2>
+    <h2>Cardápio de Lanches (Firebase)</h2>
     <a routerLink="/cadastrar-lanche" class="btn">Novo Lanche</a>
   </div>
 
@@ -15,7 +15,15 @@
     </select>
   </div>
 
-  @if (lanchesFiltrados.length === 0){
+  @if (loading) {
+    <div class="info-message">Carregando cardápio...</div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">{{ errorMessage }}</div>
+  }
+
+  @if (!loading && lanchesFiltrados.length === 0){
   <div class="empty-state">
     <p>Nenhum lanche encontrado.</p>
   </div>

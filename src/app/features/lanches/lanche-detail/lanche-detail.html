@@ -1,5 +1,13 @@
 <div class="detail-box">
-  @if (lanche) {
+  @if (loading) {
+    <div class="info-message">Carregando detalhes...</div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">{{ errorMessage }}</div>
+  }
+
+  @if (!loading && lanche) {
   <div class="detail-card">
     <img [src]="lanche.imagemUrl" [alt]="lanche.nome" class="detail-img" />
     <div class="detail-info">
@@ -15,7 +23,7 @@
       </div>
     </div>
   </div>
-  } @else {
+  } @else if (!loading && !lanche && !errorMessage) {
   <div class="error-state">
     <p>Lanche não encontrado.</p>
     <a routerLink="/lanches" class="btn">Voltar</a>

@@ -3,7 +3,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Lanche } from '../../../core/models/lanche.model';
-import { LancheLocal } from '../../../core/services/lanche-local';
+import { LancheApi } from '../../../core/services/lanche-api';
 import { MoedaBrPipe } from '../../../shared/pipes/moeda-br.pipe';
 import { DestaqueDirective } from '../../../shared/directives/destaque.directive';
 
@@ -15,7 +15,7 @@ import { DestaqueDirective } from '../../../shared/directives/destaque.directive
   styleUrl: './lanche-list.css',
 })
 export class LancheList implements OnInit {
-  private lancheLocalService = inject(LancheLocal);
+  private lancheApiService = inject(LancheApi);
   private router = inject(Router);
 
   lanches: Lanche[] = [];
@@ -23,14 +23,28 @@ export class LancheList implements OnInit {
   
   filtroNome: string = '';
   filtroCategoria: string = '';
+  loading = false;
+  errorMessage = '';
 
   ngOnInit(): void {
     this.loadLanches();
   }
 
   loadLanches(): void {
-    this.lanches = this.lancheLocalService.getAll();
-    this.aplicarFiltros();
+    this.loading = true;
+    this.errorMessage = '';
+    this.lancheApiService.getAll().subscribe({
+      next: (data) => {
+        this.lanches = data;
+        this.aplicarFiltros();
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        this.errorMessage = 'Erro ao carregar o cardápio do Firebase.';
+        this.loading = false;
+      }
+    });
   }
 
   aplicarFiltros(): void {
@@ -53,8 +67,14 @@ export class LancheList implements OnInit {
 
   remove(id: number): void {
     if (confirm('Deseja realmente excluir este lanche?')) {
-      this.lancheLocalService.delete(id);
-      this.loadLanches();
+      this.lancheApiService.delete(id).subscribe({
+        next: () => {
+          this.loadLanches();
+        },
+        error: () => {
+          alert('Erro ao excluir o lanche no Firebase.');
+        }
+      });
     }
   }
 }
