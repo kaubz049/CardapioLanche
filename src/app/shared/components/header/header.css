@@ -2,39 +2,64 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 24px;
-  background-color: #000000;
+  padding: 1rem 2rem;
+  background-color: #333;
+  color: white;
 }
 
-.logo {
-  font-size: 24px;
+.logo a {
+  font-size: 1.5rem;
   font-weight: bold;
-  color: #ff3d3d;
-}
-
-.menu {
-  display: flex;
-  gap: 20px;
-}
-
-.menu a {
-  color: #ffffff;
+  color: white;
   text-decoration: none;
 }
 
-.menu a:hover {
-  color: #ff3d3d;
+.logo span {
+  color: #ffc107;
 }
 
-.user-name {
+.nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
   color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav a:hover, .nav a.active {
+  color: white;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-left: 1px solid #555;
+  padding-left: 1.5rem;
+}
+
+.welcome {
+  font-size: 0.9rem;
+  color: #ffc107;
 }
 
 .logout-btn {
-  padding: 8px 12px;
+  background-color: #dc3545;
+  color: white;
   border: none;
-  border-radius: 6px;
-  background-color: #d93025;
-  color: #fff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
   cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.logout-btn:hover {
+  background-color: #c82333;
 }

@@ -1,0 +1,34 @@
+<div class="form-box">
+  <h2>{{ editingId ? 'Editar Usuário' : 'Novo Usuário' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="nome">Nome Completo</label>
+      <input id="nome" type="text" formControlName="nome" />
+    </div>
+
+    <div class="field">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" formControlName="email" />
+    </div>
+
+    <div class="field">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" formControlName="senha" />
+      <small>Mínimo 6 caracteres.</small>
+    </div>
+
+    <div class="field">
+      <label for="perfil">Perfil de Acesso</label>
+      <select id="perfil" formControlName="perfil">
+        <option value="USUARIO">Usuário Comum</option>
+        <option value="ADMIN">Administrador</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="loading">Salvar</button>
+      <button type="button" (click)="form.reset()" class="cancel-btn">Limpar</button>
+    </div>
+  </form>
+</div>

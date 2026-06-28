@@ -1,0 +1,36 @@
+<div class="login-container">
+  <div class="login-box">
+    <h2>Acesso ao Sistema</h2>
+    <p>Cardápio de Lanches UNISEP</p>
+
+    @if (errorMessage) {
+      <div class="error-message">{{ errorMessage }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" formControlName="email" placeholder="seu@email.com" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <small>Informe um e-mail válido.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" formControlName="senha" placeholder="******" />
+        @if (form.controls.senha.touched && form.controls.senha.invalid) {
+          <small>A senha é obrigatória.</small>
+        }
+      </div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <div class="register-link">
+      <p>Não tem uma conta? <a routerLink="/registrar">Cadastre-se aqui</a></p>
+    </div>
+  </div>
+</div>

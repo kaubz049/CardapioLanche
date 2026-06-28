@@ -1,0 +1,34 @@
+<section class="list-box">
+  <div class="top-bar">
+    <h2>Gestão de Usuários</h2>
+    <a routerLink="/cadastrar-usuario" class="btn">Novo Usuário</a>
+  </div>
+
+  @if (loading) {
+    <div class="info-message">Carregando usuários...</div>
+  }
+
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>E-mail</th>
+        <th>Perfil</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of usuarios; track user.id) {
+        <tr>
+          <td>{{ user.nome }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.perfil }}</td>
+          <td class="actions">
+            <button (click)="edit(user.id!)" class="edit-btn">Editar</button>
+            <button (click)="remove(user.id!)" class="delete-btn">Excluir</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

@@ -5,8 +5,17 @@
   <nav class="nav">
     <ul>
       <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
-      <li><a routerLink="/lanches" routerLinkActive="active">Cardápio</a></li>
-      <li><a routerLink="/cadastrar-lanche" routerLinkActive="active">Novo Lanche</a></li>
+      
+      @if (authService.usuarioLogado$ | async; as user) {
+        <li><a routerLink="/lanches" routerLinkActive="active">Cardápio</a></li>
+        <li><a routerLink="/usuarios" routerLinkActive="active">Usuários</a></li>
+        <li class="user-info">
+          <span class="welcome">Olá, {{ user.nome }}</span>
+          <button (click)="logout()" class="logout-btn">Sair</button>
+        </li>
+      } @else {
+        <li><a routerLink="/login" routerLinkActive="active">Entrar</a></li>
+      }
     </ul>
   </nav>
 </header>
